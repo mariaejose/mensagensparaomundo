@@ -1,10 +1,12 @@
-Mensagens para o Mundo — PWA v139 (18/12/2026)
+Mensagens para o Mundo — PWA v151
 
-REVISÃO DO TOM DAS NOTAS
-- 58 notas reescritas: retiradas as ressalvas de dúvida ("não equivale a reconhecimento",
-  "não confirma", "não constitui prova" etc.), mantendo fatos, datas e doutrina.
-- Acrescentados dados positivos onde cabiam: nihil obstat de 2024 à Rosa Mística,
-  santuário de Fontanelle (2019), reconhecimento de Kibeho (2001), La Salette (1851),
-  Wuhan e a pandemia (nota de Heede), encontro de Havana (2016).
-
-Textos das mensagens inalterados. RELATÓRIO: Revisao_v139.html. PRÓXIMO: Bloco 20 — 2023.
+Varredura final de tom:
+- 138 notas revistas para retirar ressalvas que tiravam credibilidade das mensagens
+  ("teria", "relatada", "segundo o relato", "não implica confirmação", "a nota não...",
+  "deve ser lida com cuidado", "não pertence ao depósito da fé" etc.).
+- Aparições e sinais passam a ser narrados de forma direta (Lourdes, Rue du Bac, Fátima,
+  Montichiari, Akita, Pesqueira, Heede, pétalas, Eucaristia, lágrimas).
+- Doutrina mantida (Imaculada, mediação única de Cristo, reparação, perdão).
+- Mantidos por serem fatos da Igreja: o juízo sobre Amsterdã e a nota sobre a salvação.
+- Revisao_v151.html mostra cada nota com o texto retirado e o acrescentado.
+- Texto das mensagens não foi alterado. Cache: mensagens-para-o-mundo-v151.
