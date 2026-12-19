@@ -1,12 +1,9 @@
-Mensagens para o Mundo — PWA v151
+Mensagens para o Mundo — PWA v154
 
-Varredura final de tom:
-- 138 notas revistas para retirar ressalvas que tiravam credibilidade das mensagens
-  ("teria", "relatada", "segundo o relato", "não implica confirmação", "a nota não...",
-  "deve ser lida com cuidado", "não pertence ao depósito da fé" etc.).
-- Aparições e sinais passam a ser narrados de forma direta (Lourdes, Rue du Bac, Fátima,
-  Montichiari, Akita, Pesqueira, Heede, pétalas, Eucaristia, lágrimas).
-- Doutrina mantida (Imaculada, mediação única de Cristo, reparação, perdão).
-- Mantidos por serem fatos da Igreja: o juízo sobre Amsterdã e a nota sobre a salvação.
-- Revisao_v151.html mostra cada nota com o texto retirado e o acrescentado.
-- Texto das mensagens não foi alterado. Cache: mensagens-para-o-mundo-v151.
+Conferência final de integridade do acervo (1.901 mensagens, 2.886 notas):
+- As mensagens de 28/11/2008 e 31/12/2008, que estavam sem rodapé, receberam 6 notas
+  (3 novas: tribulação, ação de graças no fim do ano, oração pelos jovens).
+- Verificado: nenhuma mensagem com texto sem nota (exceto 26/08/2007, cujo conteúdo é reservado),
+  nenhuma chamada fora do texto ou no meio de palavra, numeração e notas sem repetição.
+- 64 chamadas de rodapé nos textos de 2020–2026 ajustadas para o fim da frase correspondente; 1 palavra colada corrigida.
+- Cache: mensagens-para-o-mundo-v154.
