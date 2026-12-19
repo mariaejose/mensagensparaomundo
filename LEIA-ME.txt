@@ -1,9 +1,10 @@
-Mensagens para o Mundo — PWA v154
+Mensagens para o Mundo — PWA v155
 
-Conferência final de integridade do acervo (1.901 mensagens, 2.886 notas):
-- As mensagens de 28/11/2008 e 31/12/2008, que estavam sem rodapé, receberam 6 notas
-  (3 novas: tribulação, ação de graças no fim do ano, oração pelos jovens).
-- Verificado: nenhuma mensagem com texto sem nota (exceto 26/08/2007, cujo conteúdo é reservado),
-  nenhuma chamada fora do texto ou no meio de palavra, numeração e notas sem repetição.
-- 64 chamadas de rodapé nos textos de 2020–2026 ajustadas para o fim da frase correspondente; 1 palavra colada corrigida.
-- Cache: mensagens-para-o-mundo-v154.
+Ampliação das listas da página inicial (nenhum texto ou nota foi alterado):
+- Como se nomeiam: 56 nomes novos (total 84).
+- Grupos de quem o céu mais fala: 17 grupos novos (total 33).
+- Temas: 32 temas novos (total 67).
+- "Pelo lugar" agora se chama "Local das aparições".
+- Nova seção "Locais citados" (295 lugares), com filtro no Arquivo e linha própria na leitura de cada mensagem.
+- Detalhes em Revisao_v155.html.
+- Cache: mensagens-para-o-mundo-v155.
