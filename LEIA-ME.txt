@@ -1,10 +1,9 @@
-Mensagens para o Mundo — PWA v155
+Mensagens para o Mundo — PWA v156
 
-Ampliação das listas da página inicial (nenhum texto ou nota foi alterado):
-- Como se nomeiam: 56 nomes novos (total 84).
-- Grupos de quem o céu mais fala: 17 grupos novos (total 33).
-- Temas: 32 temas novos (total 67).
-- "Pelo lugar" agora se chama "Local das aparições".
-- Nova seção "Locais citados" (295 lugares), com filtro no Arquivo e linha própria na leitura de cada mensagem.
-- Detalhes em Revisao_v155.html.
-- Cache: mensagens-para-o-mundo-v155.
+Mensagem de 1º de março de 2012 (São José dos Pinhais):
+- Nova nota: "O Anjo que traz nas mãos a âncora" (a âncora como sinal da esperança, Hb 6,19;
+  catacumbas; os anjos com sinais nas mensagens; ligação com 28/05/2015).
+- Nova nota: Piedade dos Gerais, Fortaleza de Minas e Leandro Ferreira.
+- Notas já existentes acrescentadas: São José e a graça de uma boa morte; o discernimento dos espíritos.
+- Detalhes em Revisao_v156.html.
+- Cache: mensagens-para-o-mundo-v156.
