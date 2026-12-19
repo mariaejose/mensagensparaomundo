@@ -1,8 +1,7 @@
 'use strict';
 
-const CACHE_NAME = 'mensagens-para-o-mundo-v78';
+const CACHE_NAME = 'mensagens-para-o-mundo-v139';
 const APP_SHELL = [
-  './',
   './index.html',
   './manifest.json',
   './icon-180.png',
@@ -33,28 +32,22 @@ self.addEventListener('fetch', event => {
   if (url.origin !== self.location.origin) return;
 
   if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put('./index.html', copy));
-          return response;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
+    const root = new URL('./',self.registration.scope);
+    if (![root.pathname,root.pathname+'index.html'].includes(url.pathname)) return;
+    event.respondWith((async()=>{
+      const cache=await caches.open(CACHE_NAME);
+      try {
+        const res=await fetch(request);
+        if(res.ok && !res.redirected && (res.headers.get('content-type')||'').includes('text/html')){
+          await cache.put('./index.html',res.clone()).catch(()=>{});
+        }
+        if(res.ok) return res;
+        return (await cache.match('./index.html')) || res;
+      } catch {
+        return (await cache.match('./index.html')) || Response.error();
+      }
+    })());
     return;
   }
-
-  event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-      return fetch(request).then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      });
-    })
-  );
+  event.respondWith(caches.open(CACHE_NAME).then(async cache=>(await cache.match(request))||fetch(request)));
 });

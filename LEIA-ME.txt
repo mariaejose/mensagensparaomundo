@@ -1,20 +1,10 @@
-MENSAGENS PARA O MUNDO - PWA v78
+Mensagens para o Mundo — PWA v139 (18/12/2026)
 
-Atualizacao editorial de 08/12/2026. Preserva o acervo, as transcricoes originais e as melhorias de leitura das versoes anteriores.
+REVISÃO DO TOM DAS NOTAS
+- 58 notas reescritas: retiradas as ressalvas de dúvida ("não equivale a reconhecimento",
+  "não confirma", "não constitui prova" etc.), mantendo fatos, datas e doutrina.
+- Acrescentados dados positivos onde cabiam: nihil obstat de 2024 à Rosa Mística,
+  santuário de Fontanelle (2019), reconhecimento de Kibeho (2001), La Salette (1851),
+  Wuhan e a pandemia (nota de Heede), encontro de Havana (2016).
 
-Revisao individual desta atualizacao:
-- 17/03/2000 - Sorocaba/SP: revisao da mensagem de Nossa Senhora, registro 60 do acervo.
-- Corrigidas ortografia, concordancia, pontuacao e fluidez, preservando o conteudo e a voz da transcricao.
-- Acrescentadas notas sobre a maternidade espiritual de Maria, oracao, combate espiritual, dons do Espirito Santo, aparicoes e discernimento, adoração de Jesus, supersticao e sacramentais, amor familiar, oracao pelos jovens e sacerdotes, Imaculada Conceicao e a devoção historica a Nossa Senhora da Ponte em Sorocaba.
-- A nota sobre “benzimentos” distingue as praticas supersticiosas indicadas pelo contexto das bencaos cristas reconhecidas como sacramentais.
-- A nota historica sobre Nossa Senhora da Ponte foi conferida no site oficial da Arquidiocese de Sorocaba.
-- A transcricao original foi mantida no registro para consulta.
-- Fonte primaria cotejada: Mensagens para o Mundo, compilacao portuguesa, pagina 21.
-
-Ajuste de leitura global mantido:
-- Paragrafos das mensagens sem espacos verticais adicionais entre si.
-- Texto das mensagens justificado, com hifenizacao automatica e entrelinha compacta, inclusive nas falas dialogadas e em telas menores.
-
-Arquivos do pacote: index.html, manifest.json, sw.js, icon-180.png, icon-192.png, icon-512.png e este arquivo LEIA-ME.txt.
-
-Instalacao/atualizacao: extraia todos os arquivos juntos e publique-os na raiz do site, substituindo os anteriores. Se o aplicativo ja estiver instalado, feche-o completamente e abra novamente. Para atualizar a pagina no navegador, use Ctrl+F5.
+Textos das mensagens inalterados. RELATÓRIO: Revisao_v139.html. PRÓXIMO: Bloco 20 — 2023.
