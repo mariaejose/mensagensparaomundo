@@ -1,9 +1,8 @@
-Mensagens para o Mundo — PWA v156
+Mensagens para o Mundo — PWA v159
 
-Mensagem de 1º de março de 2012 (São José dos Pinhais):
-- Nova nota: "O Anjo que traz nas mãos a âncora" (a âncora como sinal da esperança, Hb 6,19;
-  catacumbas; os anjos com sinais nas mensagens; ligação com 28/05/2015).
-- Nova nota: Piedade dos Gerais, Fortaleza de Minas e Leandro Ferreira.
-- Notas já existentes acrescentadas: São José e a graça de uma boa morte; o discernimento dos espíritos.
-- Detalhes em Revisao_v156.html.
-- Cache: mensagens-para-o-mundo-v156.
+Mensagem de 13 de dezembro de 2026: os sete rodapés foram atualizados conforme o estudo enviado
+(Domingo Gaudete e 1Ts 5; vida de oração no acervo; oferta pelas mãos de Maria e par com a véspera;
+as três "brechas" do acervo e a serpente de 1988; a terceira morada; o manto e o rito das bênçãos;
+famílias e Igreja; o título Rosa Mística Rainha da Paz explicado em 29/07/2000).
+- Detalhes e comparação em Revisao_v159.html.
+- Cache: mensagens-para-o-mundo-v159.
