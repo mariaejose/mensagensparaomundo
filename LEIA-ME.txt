@@ -1,0 +1,19 @@
+Mensagens para o Mundo — PWA v163
+
+1. Botão "Compartilhar" em cada mensagem: no celular abre a lista de aplicativos (WhatsApp etc.);
+   no computador abre o WhatsApp Web. Vai a data, quem fala, o lugar, o texto e o link da mensagem.
+2. Nova ordem da página inicial: primeiro o uso diário (Continuar, Últimas mensagens,
+   Aniversários), depois explorar (Por ano, Nomes, Grupos, Temas, Lugares, Voz),
+   por fim apresentação (Para quem chega agora, Primeira mensagem, Destaques, Em números).
+3. Os arquivos de revisão (Revisao_vNNN.html) saíram do site. Estão no arquivo separado
+   Revisoes_historico.zip, só para guardar.
+   IMPORTANTE NO GITHUB: subir este zip não apaga os arquivos Revisao antigos que já estão lá.
+   Para tirá-los do site, apague-os no repositório.
+4. Revisão das listas automáticas: corrigidos falsos acertos em Presos ("presos ao pecado"),
+   Pobres ("pobres filhos"), Espírito Santo (cidade Espírito Santo do Pinhal), Juízo
+   ("julgamentos"), Cruz ("Terra de Santa Cruz"), Céu e vida eterna, Quaresma e Paixão
+   ("compaixão"), Gratidão ("ingratidão") e Confiança ("desconfiança").
+5. Numeração única: cada mensagem mostra "Mensagem X de 1893", contando só as que têm texto,
+   igual ao "Em números". Registros sem texto aparecem como "Registro sem transcrição".
+- Nenhum texto de mensagem ou nota foi alterado.
+- Cache: mensagens-para-o-mundo-v163.
