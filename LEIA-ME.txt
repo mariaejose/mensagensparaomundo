@@ -1,9 +1,8 @@
-Mensagens para o Mundo — PWA v164
+Mensagens para o Mundo — PWA v165
 
-Nova mensagem: 27 de dezembro de 2026 (Festa da Sagrada Família), Nossa Senhora Rosa Mística
-Rainha da Paz, sobre as almas do Purgatório, com 11 rodapés: a liturgia do dia e as mensagens
-de fim de dezembro sobre as almas; a doutrina do Purgatório; os sufrágios; a Santa Missa e as
-três rosas; a intercessão de Maria; a oração como obra de misericórdia; o valor de uma Ave-Maria
-e as indulgências; rezar antes da morte; as almas abandonadas; a visão de Deus; e o amor que
-não termina com a morte.
-- Cache: mensagens-para-o-mundo-v164.
+Mensagem de Santo Antônio de 24/11/2025 (a última): a nota "Vinte e cinco anos de aparições:
+o relato do irmão Eduardo" foi reescrita com a história contada por ele (a primeira aparição em
+24/11/2000, o frei que se apresentou como Fernando, o motivo da data de 24 de novembro) e com
+a lista dos anos conservados no acervo e dos que nunca foram publicados.
+A nota sobre as visitas de Santo Antônio foi ajustada para não repetir o mesmo conteúdo.
+- Cache: mensagens-para-o-mundo-v165.
