@@ -1,8 +1,11 @@
-Mensagens para o Mundo — PWA v165
+Mensagens para o Mundo — PWA v166
 
-Mensagem de Santo Antônio de 24/11/2025 (a última): a nota "Vinte e cinco anos de aparições:
-o relato do irmão Eduardo" foi reescrita com a história contada por ele (a primeira aparição em
-24/11/2000, o frei que se apresentou como Fernando, o motivo da data de 24 de novembro) e com
-a lista dos anos conservados no acervo e dos que nunca foram publicados.
-A nota sobre as visitas de Santo Antônio foi ajustada para não repetir o mesmo conteúdo.
-- Cache: mensagens-para-o-mundo-v165.
+Rodapés ampliados com estudo de contexto, Escritura, doutrina e mensagens anteriores:
+- 29/12/2008: a tragédia de Santa Catarina (nov. 2008); a natureza que se volta contra o ser
+  humano; os filhos catarinenses; os anúncios de 2006 que a mensagem diz estarem se cumprindo;
+  descruzar os braços.
+- 29/12/2011: o agradecimento de fim de ano; as orações que realizam os planos de Deus;
+  os peregrinos do Santuário; louvar a Deus (Te Deum); a Santíssima Trindade.
+- 29/12/2016: o Brasil no fim de 2016; não se cansar de rezar e sacrificar; "Repito" (2010 e
+  2013); a salvação de todos; a oração em família pela paz.
+- Cache: mensagens-para-o-mundo-v166.
