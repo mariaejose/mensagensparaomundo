@@ -1,3 +1,8 @@
+Mensagens para o Mundo — PWA v167
+
+30/12/2026 — Revisão aniversariante, baseada exclusivamente na v166 fornecida pelo usuário. Registro nº 817, 30/12/2010: 10 novas notas específicas e conservação da nota compartilhada já existente, renumeradas na ordem de leitura. 1.902 registros, 2.929 notas, 5.422 chamadas. Textos de leitura, transcrições, demais mensagens, melhorias e funcionalidades preservados. Cache atualizado para v167.
+
+HISTÓRICO DA VERSÃO ANTERIOR
 Mensagens para o Mundo — PWA v166
 
 Rodapés ampliados com estudo de contexto, Escritura, doutrina e mensagens anteriores:
