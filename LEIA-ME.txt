@@ -1,26 +1,5 @@
-Mensagens para o Mundo • v169 • 31/12/2026
-Extraia todo o ZIP. Publique os arquivos e a pasta audios/ juntos, mantendo index.html na raiz e os cinco MP3 dentro de audios/. Para testar localmente, abra index.html depois de extrair.
-Acesse Mensagens em áudio na tela inicial ou Áudios no menu. A sequência segue a ordem da biblioteca completa, da mais recente à mais antiga. O temporizador começa ao escolher a duração. Favoritas, histórico e posição de escuta ficam no navegador do aparelho.
-Compartilhar áudio prepara o MP3 sob demanda. Em HTTPS e com compartilhamento de arquivos compatível, confirme em Enviar arquivo de áudio. Também é possível baixar o MP3 e anexá-lo. O link só funciona para pessoas com acesso ao endereço publicado. Em arquivo local use Baixar MP3.
-Nenhum áudio é baixado automaticamente na instalação. Para ouvir sem internet depois de acessar pelo site, salve o MP3 no dispositivo e abra-o no reprodutor local.
-As meditações são reflexões sobre as mensagens. As datas são 13 e 27/11, 08, 12 e 13/12 de 2026. Cópias em MP3 estéreo a 96 kb/s. Textos e notas da v168 preservados.
-Para futuras edições, mantenha a pasta audios/ e a lista meditacoes no index.html.
-
-31/12/2026 • v168 — Calendário na tela inicial. Oito mensagens de 31 de dezembro revisadas, dez notas novas. Corrigidas a nota 3 de 2024 e a referência do nº 817 às páginas 75–77 e 157. Todos os textos preservados. 1.902 registros, 2.939 notas e 5.432 chamadas. Não foi possível confirmar publicação inédita posterior a 27/12/2026 nos canais públicos consultados. Nos PDFs, as notas novas estão em suplemento com links.
-
-Mensagens para o Mundo — PWA v167
-
-30/12/2026 — Revisão aniversariante, baseada exclusivamente na v166 fornecida pelo usuário. Registro nº 817, 30/12/2010: 10 novas notas específicas e conservação da nota compartilhada já existente, renumeradas na ordem de leitura. 1.902 registros, 2.929 notas, 5.422 chamadas. Textos de leitura, transcrições, demais mensagens, melhorias e funcionalidades preservados. Cache atualizado para v167.
-
-HISTÓRICO DA VERSÃO ANTERIOR
-Mensagens para o Mundo — PWA v166
-
-Rodapés ampliados com estudo de contexto, Escritura, doutrina e mensagens anteriores:
-- 29/12/2008: a tragédia de Santa Catarina (nov. 2008); a natureza que se volta contra o ser
-  humano; os filhos catarinenses; os anúncios de 2006 que a mensagem diz estarem se cumprindo;
-  descruzar os braços.
-- 29/12/2011: o agradecimento de fim de ano; as orações que realizam os planos de Deus;
-  os peregrinos do Santuário; louvar a Deus (Te Deum); a Santíssima Trindade.
-- 29/12/2016: o Brasil no fim de 2016; não se cansar de rezar e sacrificar; "Repito" (2010 e
-  2013); a salvação de todos; a oração em família pela paz.
-- Cache: mensagens-para-o-mundo-v166.
+Mensagens para o Mundo • v171
+Controles nativos em todas as faixas e nas mensagens com áudio. A barra inferior permite pausar e retomar a reprodução.
+Extraia o ZIP antes de abrir. Para publicar, coloque index.html, os sete MP3, sw.js, manifest.json e os ícones juntos na raiz do site. Os arquivos antigos em audios/ não são necessários para esta versão. Depois da atualização, feche o aplicativo e abra novamente. Confira a versão no título da página.
+Os botões Abrir MP3 e Baixar MP3 dão acesso direto a cada gravação. Em caso de erro de transmissão pelo site, o aplicativo tenta carregar a faixa completa. O site precisa de internet para obter o áudio. Para uso local sem arquivos separados, use a edição portátil.
+Adicionados 27/12/2026 e o especial Entre o Quarto e o Santuário. Os cinco MP3 anteriores e os textos da v169 foram mantidos.

@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-180.png"><meta name="description" content="Acervo de mensagens com transcrições em português, notas bíblicas, históricas e devocionais"><title>Mensagens para o Mundo — edição de 31/12/2026 (PWA v169)</title><style>
+<link rel="apple-touch-icon" href="./icon-180.png"><meta name="description" content="Acervo de mensagens com transcrições em português, notas bíblicas, históricas e devocionais"><title>Mensagens para o Mundo — edição de 31/12/2026 (PWA v171)</title><style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --cream:#fbefd3;--cream2:#f5dfae;--paper:#fffaee;--red:#9e1830;--red2:#6f0f21;--gold:#d49a10;--gold2:#8a5a05;--ink:#3b2414;--soft:#7a5a3a;--pink:#f6d6cf;--ivory:#fffdf5;--line:#e0bf7c;--olive:#6a5410;--fs:19px}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
@@ -381,6 +381,14 @@ body{padding-bottom:var(--espacoMP,0px)}
 #linkMP{padding:8px;border:1px solid var(--line);border-radius:6px;font-size:16px}
 #calMP .temMP{position:relative}#calMP .temMP:after{content:"♫";position:absolute;font-size:11px;right:2px;bottom:1px}
 .toast{bottom:calc(var(--espacoMP,0px) + 12px)}
+#avisoMP{padding:7px;font-size:14px;color:var(--red2)}
+#avisoMP a{display:inline-block;margin:4px;font-weight:bold}
+audio.nativoMP,#playerMP audio{display:block;width:100%;height:56px;min-width:0;position:relative;z-index:1;pointer-events:auto;margin:6px 0 12px}
+#playerMP audio[hidden]{display:none!important}
+#playerMP #controleMP,.faixaMP [data-ouvir]{min-height:48px;padding:10px 14px;background:var(--red2);color:white;font-weight:bold;touch-action:manipulation}
+.faixaMP [data-ouvir]{flex-basis:100%;font-size:17px}
+.erroFaixa{color:var(--red2);font:14px system-ui}
+#playerMP{left:0;right:0;margin:auto;transform:none}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="rose" viewBox="0 0 48 48"><g fill="var(--rc)" stroke="var(--rs)" stroke-width="1.6"><circle cx="24" cy="9" r="8"/><circle cx="38" cy="19" r="8"/><circle cx="33" cy="36" r="8"/><circle cx="15" cy="36" r="8"/><circle cx="10" cy="19" r="8"/><circle cx="24" cy="24" r="10"/></g><g fill="none" stroke="var(--rs)" stroke-width="1.6" stroke-linecap="round"><path d="M18 24a6 6 0 0 1 11-3"/><path d="M29 21a4 4 0 0 1-5 6"/><path d="M24 27a2 2 0 0 1 0-3"/></g></symbol>
@@ -389,8 +397,8 @@ body{padding-bottom:var(--espacoMP,0px)}
 <button id="pwa-install-btn" type="button" aria-haspopup="dialog" aria-controls="pwa-install-dialog">✦ Instalar app</button>
 <nav class="tabs" id="tabs"></nav></div>
 <main id="app"></main><aside id="playerMP" hidden aria-label="Reprodutor de meditações">
- <div class="acoesMP"><a id="nomeMP" href="#audios"></a><button id="enviarMP" aria-label="Compartilhar áudio">Compartilhar</button><button id="sairMP" aria-label="Fechar reprodutor">×</button></div>
- <audio controls preload="none" id="somMP" aria-label="Ouvir meditação"></audio>
+ <div class="acoesMP"><button type="button" id="controleMP">▶ Tocar</button><a id="nomeMP" href="#audios"></a><button id="enviarMP" aria-label="Compartilhar áudio">Compartilhar</button><button id="sairMP" aria-label="Fechar reprodutor">×</button></div>
+ <audio controls playsinline preload="metadata" id="somMP" aria-label="Ouvir meditação"></audio><div id="avisoMP" role="status" hidden></div>
  <div class="acoesMP"><select id="velMP" aria-label="Velocidade"><option value=".75">0,75×</option><option value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select>
  <select id="timerMP" aria-label="Parar após"><option value="0">Temporizador</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">60 min</option></select>
  <label><input id="autoMP" type="checkbox"> Em sequência</label></div>
@@ -479,15 +487,74 @@ function card(m,big){return '<a class="card'+(big?' big':'')+'" href="#m-'+keyOf
 const SETOR_ABERTO=(()=>{try{return JSON.parse(sessionStorage.getItem('setores')||'{}')}catch(e){return {}}})();
 const setor=(cls,t,body,icon,fixo)=>fixo?'<div class="faixa"></div><section class="setor '+cls+'"><h2>'+(icon||'')+esc(t)+'</h2>'+body+'</section>':'<section class="setor dobra '+cls+'"><details data-k="'+esc(t)+'"'+(SETOR_ABERTO[t]?' open':'')+'><summary><h2>'+(icon||'')+esc(t)+'</h2></summary><div class="dobra-corpo">'+body+'</div></details></section>';
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details[data-k]'))return;SETOR_ABERTO[d.dataset.k]=d.open;try{sessionStorage.setItem('setores',JSON.stringify(SETOR_ABERTO))}catch(x){}},true);
-const meditacoes=[{"n": 1968, "url": "audios/2026-12-13.mp3", "title": "Oração no Cotidiano pelas Mãos de Maria", "seconds": 306, "size": 3667118}, {"n": 1969, "url": "audios/2026-12-12.mp3", "title": "Guadalupe e a Proteção Materna de Maria", "seconds": 328, "size": 3933566}, {"n": 1967, "url": "audios/2026-12-08.mp3", "title": "Hora da Graça", "seconds": 554, "size": 6645050}, {"n": 1896, "url": "audios/2026-11-27.mp3", "title": "A Medalha Milagrosa e o Caminho até Jesus", "seconds": 601, "size": 7214338}, {"n": 1851, "url": "audios/2026-11-13.mp3", "title": "Meditação da Mensagem da Rosa Mística", "seconds": 606, "size": 7273582}];
+const meditacoes=[{"n": 1971, "url": "2026-12-27.mp3", "title": "O Amor Não Termina com a Morte", "seconds": 553, "size": 6637174}, {"n": 1968, "url": "2026-12-13.mp3", "title": "Oração no Cotidiano pelas Mãos de Maria", "seconds": 306, "size": 3667118}, {"n": 1969, "url": "2026-12-12.mp3", "title": "Guadalupe e a Proteção Materna de Maria", "seconds": 328, "size": 3933566}, {"n": 1967, "url": "2026-12-08.mp3", "title": "Hora da Graça", "seconds": 554, "size": 6645050}, {"n": 1896, "url": "2026-11-27.mp3", "title": "A Medalha Milagrosa e o Caminho até Jesus", "seconds": 601, "size": 7214338}, {"n": 1851, "url": "2026-11-13.mp3", "title": "Meditação da Mensagem da Rosa Mística", "seconds": 606, "size": 7273582}, {"n": -1, "url": "especial-santuario.mp3", "title": "Entre o Quarto e o Santuário", "seconds": 660, "size": 7918321}];
+const pacoteMP=null;
+const blobsMP=new Map();
+function fonteMP(a){
+ if(!pacoteMP)return new URL(a.url,document.baseURI||location.href).href;
+ if(!blobsMP.has(a.n)){
+ const bin=atob(pacoteMP[a.url]),bytes=new Uint8Array(bin.length);
+ for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ blobsMP.set(a.n,URL.createObjectURL(new Blob([bytes],{type:'audio/mpeg'})))
+ }
+ return blobsMP.get(a.n)
+}
+
 const foneMP='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 16v-4a9 9 0 0 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>';
 const medPorId=n=>meditacoes.find(a=>a.n===+n);
-const medDia=(m,d)=>meditacoes.some(a=>byKey(a.n).mo===m&&byKey(a.n).dy===d);
+const medDia=(m,d)=>meditacoes.some(a=>a.n>0&&byKey(a.n).mo===m&&byKey(a.n).dy===d);
 const tempoMP=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const estadoMP=store.get('mpm.audio.1',null)||{fav:[],history:[],pos:{},done:[],speed:1,auto:false};
 let filtroMP='Todas',atualMP=null,fimMP=0,intervaloMP;
 const gravarMP=()=>store.set('mpm.audio.1',estadoMP);
-const somMP=$('#somMP'),painelMP=$('#playerMP');
+const barraMP=$('#somMP'),painelMP=$('#playerMP');
+let somMP=barraMP;
+function usarMP(el,a){
+ if(somMP!==el){
+  marcarMP();
+  for(const k of ['onplaying','onpause','ontimeupdate','onended','onerror']){
+   el[k]=somMP[k];somMP[k]=null
+  }
+  somMP.onloadedmetadata=null;somMP.pause();
+  if(somMP!==barraMP&&somMP.parentNode===painelMP)somMP.remove();
+  somMP=el;
+  barraMP.hidden=el!==barraMP;
+  geracaoMP++;recuperadoMP=false
+ }
+ atualMP=a;avisoMP.hidden=true;
+ $('#nomeMP').textContent=a.title;$('#nomeMP').href=a.n<0?'#santuario':'#m-'+a.n;
+ $('#enviarMP').dataset.enviar=a.n;
+ painelMP.hidden=false;ajustaMP()
+}
+function fixarMP(){
+ if(!atualMP||somMP===barraMP||somMP.parentNode===painelMP)return;
+ const continuar=!somMP.paused;
+ painelMP.insertBefore(somMP,barraMP);
+ if(continuar)iniciarMP(atualMP);
+ ajustaMP()
+}
+document.addEventListener('play',e=>{
+ const el=e.target;
+ if(!el.matches?.('audio[data-faixa]'))return;
+ const a=medPorId(el.dataset.faixa);
+ if(el.paused||!a)return;
+ usarMP(el,a);
+ const pos=estadoMP.pos[a.n]||0;
+ if(!el.currentTime&&pos>0&&!el.dataset.iniciada){
+  const retomar=()=>{if(el===somMP&&pos<el.duration-1)el.currentTime=pos};
+  if(el.readyState)retomar();else el.addEventListener('loadedmetadata',retomar,{once:true})
+ }
+ el.dataset.iniciada='1';el.playbackRate=estadoMP.speed;atualizarMP()
+},true);
+document.addEventListener('error',e=>{
+ const el=e.target;
+ if(el!==somMP&&el.matches?.('audio[data-faixa]')&&el.error){
+  const nota=el.parentElement.querySelector('.erroFaixa');
+  if(nota)nota.textContent='O navegador não abriu a faixa. Toque em Ouvir meditação para tentar novamente ou em Baixar MP3.'
+ }
+},true);
+$('#controleMP').onclick=()=>{if(atualMP)tocarMP(atualMP)};
+
 function rotuloMP(a){
  if(a===atualMP&&!somMP.paused)return 'Ⅱ Pausar';
  const pos=estadoMP.pos[a.n];
@@ -495,48 +562,85 @@ function rotuloMP(a){
 }
 function itemMP(a,leitura=false){
  const m=byKey(a.n),fav=estadoMP.fav.includes(a.n);
- return '<article class="faixaMP"><div class="dataMP">'+(leitura?'Meditação guiada':esc(m.d))+' · '+tempoMP(a.seconds)+(estadoMP.done.includes(a.n)?' · Ouvida ✓':'')+'</div><h3>'+esc(a.title)+'</h3><div class="acoesMP"><button data-ouvir="'+a.n+'">'+rotuloMP(a)+'</button><button data-enviar="'+a.n+'">Compartilhar áudio</button><button aria-pressed="'+fav+'" data-favorita="'+a.n+'">'+(fav?'♥ Favorita':'♡ Favoritar')+'</button></div><div class="linksMP"><a href="'+(leitura?'#audios':'#m-'+a.n)+'">'+(leitura?'Todas as meditações':'Ler mensagem')+'</a><a href="'+a.url+'" download>Baixar MP3 · '+(a.size/1e6).toFixed(1).replace('.',',')+' MB</a></div></article>'
+ return '<article class="faixaMP"><div class="dataMP">'+(leitura?'Meditação guiada':(a.n<0?'Especial histórico':esc(m.d)))+' · '+tempoMP(a.seconds)+(estadoMP.done.includes(a.n)?' · Ouvida ✓':'')+'</div><h3>'+esc(a.title)+'</h3><audio class="nativoMP" controls playsinline preload="none" aria-label="Ouvir '+esc(a.title)+'" data-faixa="'+a.n+'" src="'+esc(fonteMP(a))+'"></audio><div class="erroFaixa" role="status"></div><div class="acoesMP"><button type="button" data-ouvir="'+a.n+'">'+rotuloMP(a)+'</button><button data-enviar="'+a.n+'">Compartilhar áudio</button><button aria-pressed="'+fav+'" data-favorita="'+a.n+'">'+(fav?'♥ Favorita':'♡ Favoritar')+'</button></div><div class="linksMP"><a href="'+(a.n<0?'#santuario':leitura?'#audios':'#m-'+a.n)+'">'+(a.n<0?'Conheça o Santuário':leitura?'Todas as meditações':'Ler mensagem')+'</a><a data-direto="'+a.n+'" href="'+(pacoteMP?'#':a.url)+'" target="_blank" rel="noopener">Abrir MP3</a><a data-direto="'+a.n+'" href="'+(pacoteMP?'#':a.url)+'" download="'+a.url+'">Baixar MP3 · '+(a.size/1e6).toFixed(1).replace('.',',')+' MB</a></div></article>'
 }
 function bibliotecaMP(){
  const lista=filtroMP==='Histórico'?estadoMP.history.map(medPorId).filter(Boolean):meditacoes.filter(a=>filtroMP==='Todas'||estadoMP.fav.includes(a.n));
- let h='<section class="pad bibMP"><h1>Mensagens em áudio</h1><p>Meditações guiadas com trechos das mensagens e reflexões. Toque em “Ler mensagem” para acompanhar o texto do acervo.</p><div class="acoesMP">'+['Todas','Favoritas','Histórico'].map(f=>'<button data-lista="'+f+'" aria-pressed="'+(f===filtroMP)+'">'+f+'</button>').join('')+'</div>';
+ let h='<section class="pad bibMP"><h1>Mensagens em áudio</h1><p>Toque no triângulo ▶ abaixo do título ou em “Ouvir meditação”. Toque em “Ler mensagem” para acompanhar o texto do acervo.</p><div class="acoesMP">'+['Todas','Favoritas','Histórico'].map(f=>'<button data-lista="'+f+'" aria-pressed="'+(f===filtroMP)+'">'+f+'</button>').join('')+'</div>';
  let last='';
  for(const a of lista){
-  const m=byKey(a.n),grupo=mesesBR[m.mo-1]+' de '+m.y;
+  const m=byKey(a.n),grupo=a.n<0?'História do acervo':mesesBR[m.mo-1]+' de '+m.y;
   if(last!==grupo&&filtroMP!=='Histórico')h+='<h2>'+grupo[0].toUpperCase()+grupo.slice(1)+'</h2>';
   last=grupo;h+=itemMP(a)
  }
  return h+(lista.length?'':'<p>'+(filtroMP==='Favoritas'?'Toque em ♡ Favoritar para guardar uma meditação.':'As meditações que você ouvir aparecerão aqui.')+'</p>')+'</section>'
 }
 function atualizarMP(){
+ $('#controleMP').textContent=somMP.paused?'▶ Tocar':'Ⅱ Pausar';
  document.querySelectorAll('[data-ouvir]').forEach(el=>el.textContent=rotuloMP(medPorId(el.dataset.ouvir)))
 }
 function marcarMP(){
  if(!atualMP||!somMP.currentTime||somMP.ended)return;
  estadoMP.pos[atualMP.n]=Math.floor(somMP.currentTime);gravarMP()
 }
+let recuperadoMP=false,geracaoMP=0;
+const avisoMP=$('#avisoMP');
+function erroMP(a,msg){
+ if(atualMP!==a)return;
+ avisoMP.hidden=false;avisoMP.textContent=msg+' ';
+ const link=document.createElement('a');link.href=fonteMP(a);link.target='_blank';link.rel='noopener';link.textContent='Abrir MP3';avisoMP.appendChild(link);
+ atualizarMP();ajustaMP()
+}
+function iniciarMP(a){
+ const seq=geracaoMP;
+ const prom=somMP.play();
+ if(prom)prom.catch(err=>{
+  if(seq!==geracaoMP||atualMP!==a||err.name==='AbortError')return;
+  if(err.name==='NotAllowedError')erroMP(a,'Toque em ▶ no reprodutor para iniciar.');
+  else if(!somMP.error)erroMP(a,'Não foi possível iniciar. Tente abrir o MP3 diretamente.')
+ })
+}
+somMP.onerror=async()=>{
+ const a=atualMP,seq=geracaoMP;
+ if(!a||!somMP.error)return;
+ if(!recuperadoMP&&!pacoteMP&&/^https?:$/.test(location.protocol)){
+  recuperadoMP=true;avisoMP.hidden=false;avisoMP.textContent='Tentando abrir o arquivo completo…';
+  try{
+   const res=await fetch(fonteMP(a),{cache:'reload'});
+   if(!res.ok)throw Error();
+   const blob=await res.blob();if(blob.size!==a.size)throw Error();
+   if(seq!==geracaoMP||a!==atualMP)return;
+   const url=URL.createObjectURL(blob.slice(0,blob.size,'audio/mpeg'));
+   if(blobsMP.has(a.n))URL.revokeObjectURL(blobsMP.get(a.n));
+   blobsMP.set(a.n,url);somMP.src=url;somMP.load();iniciarMP(a);return
+  }catch{if(seq!==geracaoMP)return}
+ }
+ erroMP(a,pacoteMP?'O navegador não conseguiu tocar o MP3 incorporado.':('Confira se '+a.url+' está junto do index.html e se está acessível.'))
+};
 function tocarMP(a){
- if(atualMP===a&&!somMP.paused){somMP.pause();return}
- if(atualMP!==a){
-  marcarMP();somMP.pause();atualMP=a;
-  somMP.src=a.url;
+ if(atualMP===a&&!somMP.paused&&!somMP.error){somMP.pause();return}
+ if(atualMP!==a||somMP.error){
+  marcarMP();somMP.pause();usarMP(barraMP,a);
+  geracaoMP++;recuperadoMP=false;avisoMP.hidden=true;
+  somMP.src=fonteMP(a);
   somMP.onloadedmetadata=()=>{
    if(atualMP!==a)return;
    const pos=estadoMP.pos[a.n]||0;
    if(pos>0&&pos<somMP.duration-1)somMP.currentTime=pos;
    somMP.playbackRate=estadoMP.speed
   };
-  $('#nomeMP').textContent=a.title;$('#nomeMP').href='#m-'+a.n;
+  somMP.load();$('#nomeMP').textContent=a.title;$('#nomeMP').href=a.n<0?'#santuario':'#m-'+a.n;
   $('#enviarMP').dataset.enviar=a.n
  }
  painelMP.hidden=false;ajustaMP();somMP.playbackRate=estadoMP.speed;
- somMP.play().catch(err=>{if(err.name!=='AbortError')toast('Toque em reproduzir ou confira o arquivo de áudio.')})
+ iniciarMP(a)
 }
 function ajustaMP(){
  document.body.style.setProperty('--espacoMP',painelMP.hidden?'0px':painelMP.offsetHeight+'px')
 }
 if(window.ResizeObserver)new ResizeObserver(ajustaMP).observe(painelMP);
 somMP.onplaying=()=>{
+ if(!atualMP)return;avisoMP.hidden=true;
  const n=atualMP.n;estadoMP.history=[n,...estadoMP.history.filter(i=>i!==n)];
  gravarMP();atualizarMP()
 };
@@ -550,7 +654,7 @@ somMP.onended=()=>{
  const a=atualMP;if(!a)return;
  estadoMP.pos[a.n]=0;if(!estadoMP.done.includes(a.n))estadoMP.done.push(a.n);
  gravarMP();atualizarMP();
- if(location.hash==='#audios')$('#app').innerHTML=bibliotecaMP();
+ if(location.hash==='#audios'){fixarMP();$('#app').innerHTML=bibliotecaMP()};
  const next=meditacoes[meditacoes.indexOf(a)+1];
  if(fimMP&&Date.now()>=fimMP)pararMP();
  else if(next&&estadoMP.auto)tocarMP(next)
@@ -567,19 +671,19 @@ $('#velMP').onchange=e=>{somMP.playbackRate=estadoMP.speed=+e.target.value;grava
 $('#autoMP').checked=estadoMP.auto;
 $('#autoMP').onchange=e=>{estadoMP.auto=e.target.checked;gravarMP()};
 $('#sairMP').onclick=()=>{
- marcarMP();somMP.pause();atualMP=null;somMP.removeAttribute('src');somMP.load();painelMP.hidden=true;
+ marcarMP();somMP.pause();if(somMP!==barraMP)usarMP(barraMP,atualMP);atualMP=null;geracaoMP++;somMP.removeAttribute('src');somMP.load();painelMP.hidden=true;
  clearInterval(intervaloMP);fimMP=0;$('#timerMP').value='0';ajustaMP();atualizarMP()
 };
 function compartilharMP(a){
  const box=$('#partilhaMP'),status=$('#statusMP'),send=$('#arquivoMP'),link=$('#linkMP'),copy=$('#copiarMP'),baixar=$('#baixarMP');
- const online=/^https?:$/.test(location.protocol),url=new URL(a.url,location.href).href;
- $('#tituloMP').textContent=a.title;baixar.href=a.url;link.value=online?url:'';
+ const online=!pacoteMP&&/^https?:$/.test(location.protocol),url=fonteMP(a);
+ $('#tituloMP').textContent=a.title;baixar.href=url;baixar.download=a.url;link.value=online?url:'';
  link.hidden=copy.hidden=!online;send.hidden=true;send.onclick=null;
  const controller=new AbortController();
  box.onclose=()=>{controller.abort();send.onclick=null};
  status.textContent='Baixe o MP3 para anexar à conversa.';box.showModal();
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(url);status.textContent='Link do MP3 copiado.'}catch{link.select();status.textContent='Copie o endereço selecionado.'}};
- if(!online||!navigator.share||!navigator.canShare||!window.File)return;
+ if((!online&&!pacoteMP)||!navigator.share||!navigator.canShare||!window.File)return;
  status.textContent='Preparando o MP3 para compartilhar…';
  fetch(url,{signal:controller.signal}).then(async res=>{
   if(!res.ok)throw Error();
@@ -594,19 +698,26 @@ function compartilharMP(a){
    try{await navigator.share({files:[file],title:a.title});box.close()}
    catch(e){if(e.name!=='AbortError')status.textContent='Não foi possível enviar. Baixe o MP3 ou copie o link.'}
   }
- }).catch(()=>{if(!controller.signal.aborted)status.textContent='Para compartilhar, baixe o MP3 e anexe à conversa ou copie o link.'})
+ }).catch(()=>{if(!controller.signal.aborted)status.textContent=online?'Baixe o MP3 e anexe à conversa ou copie o link.':'Baixe o MP3 e anexe à conversa.'})
 }
 document.addEventListener('click',e=>{
+ const atalho=e.target.closest('a[data-direto]');
+ if(atalho){atalho.href=fonteMP(medPorId(atalho.dataset.direto));return}
  const b=e.target.closest('button');if(!b)return;
  const d=b.dataset;
- if(d.ouvir)tocarMP(medPorId(d.ouvir));
+ if(d.ouvir){
+  const a=medPorId(d.ouvir),el=b.closest('.faixaMP')?.querySelector('audio');
+  if(el&&!el.error&&a!==atualMP){
+   usarMP(el,a);iniciarMP(a)
+  }else tocarMP(a)
+ }
  if(d.enviar)compartilharMP(medPorId(d.enviar));
- if(d.lista){filtroMP=d.lista;$('#app').innerHTML=bibliotecaMP()}
+ if(d.lista){filtroMP=d.lista;{fixarMP();$('#app').innerHTML=bibliotecaMP()}}
  if(d.favorita){
   const n=+d.favorita,f=estadoMP.fav.includes(n);
   estadoMP.fav=f?estadoMP.fav.filter(i=>i!==n):estadoMP.fav.concat(n);gravarMP();
   b.textContent=f?'♡ Favoritar':'♥ Favorita';b.setAttribute('aria-pressed',String(!f));
-  if(location.hash==='#audios'&&filtroMP==='Favoritas')$('#app').innerHTML=bibliotecaMP()
+  if(location.hash==='#audios'&&filtroMP==='Favoritas'){fixarMP();$('#app').innerHTML=bibliotecaMP()}
  }
 });
 
@@ -880,6 +991,7 @@ function santuario(){
 const TABS=[['inicio','Início'],['audios','Áudios'],['arquivo','Arquivo'],['indice','Índice'],['guardadas','Guardadas'],['santuario','Santuário','sec'],['duvidas','Dúvidas','sec']];
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1500)}
 function route(){
+ fixarMP();
   const dupOld=/^#m-(\d+)(?:-n\d+)?$/.exec(location.hash);
   if(dupOld&&REDIR[dupOld[1]])history.replaceState(null,'','#m-'+REDIR[dupOld[1]]);
  const oldNote=/^#m-793-n([1-8])$/.exec(location.hash);
