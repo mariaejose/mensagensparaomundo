@@ -1,3 +1,5 @@
+31/12/2026 • v168 — Calendário na tela inicial. Oito mensagens de 31 de dezembro revisadas, dez notas novas. Corrigidas a nota 3 de 2024 e a referência do nº 817 às páginas 75–77 e 157. Todos os textos preservados. 1.902 registros, 2.939 notas e 5.432 chamadas. Não foi possível confirmar publicação inédita posterior a 27/12/2026 nos canais públicos consultados. Nos PDFs, as notas novas estão em suplemento com links.
+
 Mensagens para o Mundo — PWA v167
 
 30/12/2026 — Revisão aniversariante, baseada exclusivamente na v166 fornecida pelo usuário. Registro nº 817, 30/12/2010: 10 novas notas específicas e conservação da nota compartilhada já existente, renumeradas na ordem de leitura. 1.902 registros, 2.929 notas, 5.422 chamadas. Textos de leitura, transcrições, demais mensagens, melhorias e funcionalidades preservados. Cache atualizado para v167.
