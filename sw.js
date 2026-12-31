@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'mensagens-para-o-mundo-v168';
+const CACHE_NAME = 'mensagens-para-o-mundo-v169';
 const APP_SHELL = [
   './index.html',
   './manifest.json',
@@ -29,7 +29,7 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.endsWith('.mp3')) return;
 
   if (request.mode === 'navigate') {
     const root = new URL('./',self.registration.scope);

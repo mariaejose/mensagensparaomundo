@@ -1,3 +1,11 @@
+Mensagens para o Mundo • v169 • 31/12/2026
+Extraia todo o ZIP. Publique os arquivos e a pasta audios/ juntos, mantendo index.html na raiz e os cinco MP3 dentro de audios/. Para testar localmente, abra index.html depois de extrair.
+Acesse Mensagens em áudio na tela inicial ou Áudios no menu. A sequência segue a ordem da biblioteca completa, da mais recente à mais antiga. O temporizador começa ao escolher a duração. Favoritas, histórico e posição de escuta ficam no navegador do aparelho.
+Compartilhar áudio prepara o MP3 sob demanda. Em HTTPS e com compartilhamento de arquivos compatível, confirme em Enviar arquivo de áudio. Também é possível baixar o MP3 e anexá-lo. O link só funciona para pessoas com acesso ao endereço publicado. Em arquivo local use Baixar MP3.
+Nenhum áudio é baixado automaticamente na instalação. Para ouvir sem internet depois de acessar pelo site, salve o MP3 no dispositivo e abra-o no reprodutor local.
+As meditações são reflexões sobre as mensagens. As datas são 13 e 27/11, 08, 12 e 13/12 de 2026. Cópias em MP3 estéreo a 96 kb/s. Textos e notas da v168 preservados.
+Para futuras edições, mantenha a pasta audios/ e a lista meditacoes no index.html.
+
 31/12/2026 • v168 — Calendário na tela inicial. Oito mensagens de 31 de dezembro revisadas, dez notas novas. Corrigidas a nota 3 de 2024 e a referência do nº 817 às páginas 75–77 e 157. Todos os textos preservados. 1.902 registros, 2.939 notas e 5.432 chamadas. Não foi possível confirmar publicação inédita posterior a 27/12/2026 nos canais públicos consultados. Nos PDFs, as notas novas estão em suplemento com links.
 
 Mensagens para o Mundo — PWA v167
