@@ -1,5 +1,6 @@
-Mensagens para o Mundo • v171
+Mensagens para o Mundo • v175
 Controles nativos em todas as faixas e nas mensagens com áudio. A barra inferior permite pausar e retomar a reprodução.
-Extraia o ZIP antes de abrir. Para publicar, coloque index.html, os sete MP3, sw.js, manifest.json e os ícones juntos na raiz do site. Os arquivos antigos em audios/ não são necessários para esta versão. Depois da atualização, feche o aplicativo e abra novamente. Confira a versão no título da página.
+Extraia o ZIP antes de abrir. Para publicar, coloque index.html, os seis MP3, sw.js, manifest.json e os ícones juntos na raiz do site. Os arquivos antigos em audios/ não são necessários para esta versão. Depois da atualização, feche o aplicativo e abra novamente. Confira a versão no título da página.
 Os botões Abrir MP3 e Baixar MP3 dão acesso direto a cada gravação. Em caso de erro de transmissão pelo site, o aplicativo tenta carregar a faixa completa. O site precisa de internet para obter o áudio. Para uso local sem arquivos separados, use a edição portátil.
-Adicionados 27/12/2026 e o especial Entre o Quarto e o Santuário. Os cinco MP3 anteriores e os textos da v169 foram mantidos.
+
+Ajuste v175: confirmada a ausência da aba Índice no menu de navegação; atualizado o cache do aplicativo. Mantidos todos os textos, áudios e demais recursos.
