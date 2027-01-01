@@ -1,0 +1,15 @@
+MENSAGENS PARA O MUNDO — ATUALIZAÇÃO INCREMENTAL V177
+
+Requer que a versão v174 ou v175 (ou parte da v176) já esteja publicada.
+Não apague os arquivos que já estão no repositório.
+
+1. Extraia este ZIP.
+2. Abra a pasta 01-Audios-1988. Envie os dois arquivos MP3 à raiz do repositório, NÃO a própria pasta. Confirme o commit.
+3. Abra a pasta 02-Audios-2006-e-2026. Envie os dois arquivos MP3 à raiz do repositório. Confirme o commit.
+4. Abra a pasta 03-Atualizar-aplicativo. Envie index.html e sw.js à raiz do repositório e substitua os arquivos existentes. Confirme o commit.
+5. Após a publicação, atualize o site. Se o aplicativo estiver instalado, feche e abra novamente.
+
+Não envie o ZIP inteiro, nem este arquivo de instruções, nem as três pastas.
+Mantenha os seis MP3 que já existem na raiz do repositório, o manifest.json e os ícones.
+Não há necessidade de publicar novamente as gravações antigas.
+O código reconhece tanto os tamanhos das gravações da v175 quanto os arquivos reenviados na v176.
