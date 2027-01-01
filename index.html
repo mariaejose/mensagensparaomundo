@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-180.png"><meta name="description" content="Acervo de mensagens com transcrições em português, notas bíblicas, históricas e devocionais"><title>Mensagens para o Mundo — edição de 01/01/2027 (PWA v175)</title><style>
+<link rel="apple-touch-icon" href="./icon-180.png"><meta name="description" content="Acervo de mensagens com transcrições em português, notas bíblicas, históricas e devocionais"><title>Mensagens para o Mundo — edição de 01/01/2027 (PWA v177)</title><style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --cream:#fbefd3;--cream2:#f5dfae;--paper:#fffaee;--red:#9e1830;--red2:#6f0f21;--gold:#d49a10;--gold2:#8a5a05;--ink:#3b2414;--soft:#7a5a3a;--pink:#f6d6cf;--ivory:#fffdf5;--line:#e0bf7c;--olive:#6a5410;--fs:19px}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
@@ -487,7 +487,8 @@ function card(m,big){return '<a class="card'+(big?' big':'')+'" href="#m-'+keyOf
 const SETOR_ABERTO=(()=>{try{return JSON.parse(sessionStorage.getItem('setores')||'{}')}catch(e){return {}}})();
 const setor=(cls,t,body,icon,fixo)=>fixo?'<div class="faixa"></div><section class="setor '+cls+'"><h2>'+(icon||'')+esc(t)+'</h2>'+body+'</section>':'<section class="setor dobra '+cls+'"><details data-k="'+esc(t)+'"'+(SETOR_ABERTO[t]?' open':'')+'><summary><h2>'+(icon||'')+esc(t)+'</h2></summary><div class="dobra-corpo">'+body+'</div></details></section>';
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details[data-k]'))return;SETOR_ABERTO[d.dataset.k]=d.open;try{sessionStorage.setItem('setores',JSON.stringify(SETOR_ABERTO))}catch(x){}},true);
-const meditacoes=[{"n": 1971, "url": "2026-12-27.mp3", "title": "O Amor Não Termina com a Morte", "seconds": 553, "size": 6637174}, {"n": 1968, "url": "2026-12-13.mp3", "title": "Oração no Cotidiano pelas Mãos de Maria", "seconds": 306, "size": 3667118}, {"n": 1969, "url": "2026-12-12.mp3", "title": "Guadalupe e a Proteção Materna de Maria", "seconds": 328, "size": 3933566}, {"n": 1967, "url": "2026-12-08.mp3", "title": "Hora da Graça", "seconds": 554, "size": 6645050}, {"n": 1896, "url": "2026-11-27.mp3", "title": "A Medalha Milagrosa e o Caminho até Jesus", "seconds": 601, "size": 7214338}, {"n": 1851, "url": "2026-11-13.mp3", "title": "Meditação da Mensagem da Rosa Mística", "seconds": 606, "size": 7273582}];
+const meditacoes=[{"n": 1971, "url": "2026-12-27.mp3", "title": "O Amor Não Termina com a Morte", "seconds": 553, "size": 6637174, "sizeAlt": 6637131}, {"n": 1968, "url": "2026-12-13.mp3", "title": "Oração no Cotidiano pelas Mãos de Maria", "seconds": 306, "size": 3667118, "sizeAlt": 7400877}, {"n": 1969, "url": "2026-12-12.mp3", "title": "Guadalupe e a Proteção Materna de Maria", "seconds": 328, "size": 3933566, "sizeAlt": 3933457}, {"n": 1967, "url": "2026-12-08.mp3", "title": "Hora da Graça — Meditação de Oito de Dezembro", "seconds": 554, "size": 6645050, "sizeAlt": 6644968}, {"n": 1896, "url": "2026-11-27.mp3", "title": "A Medalha Milagrosa e o Caminho até Jesus", "seconds": 601, "size": 7214338, "sizeAlt": 7214228}, {"n": 1851, "url": "2026-11-13.mp3", "title": "Meditação da Mensagem da Rosa Mística", "seconds": 606, "size": 7273582, "sizeAlt": 7273474}, {"n": 1846, "url": "2026-10-13.mp3", "title": "Mensagem de Nossa Senhora", "seconds": 609, "size": 7313598}, {"n": 204, "url": "2006-10-05.mp3", "title": "Amor e Vida Interior — Mensagem de Jesus", "seconds": 1026, "size": 12314375}, {"n": 1, "url": "1988-02-12.mp3", "title": "A Profecia de Taquari", "seconds": 634, "size": 7604184}, {"n": -1, "url": "especial-santuario.mp3", "title": "Entre o Quarto e o Santuário", "seconds": 660, "size": 7918280, "date": "11 de fevereiro de 1988", "mo": 2, "y": 1988}];
+const tamanhoMP=(a,bytes)=>bytes===a.size||bytes===a.sizeAlt;
 const pacoteMP=null;
 const blobsMP=new Map();
 function fonteMP(a){
@@ -505,10 +506,6 @@ const medPorId=n=>meditacoes.find(a=>a.n===+n);
 const medDia=(m,d)=>meditacoes.some(a=>a.n>0&&byKey(a.n).mo===m&&byKey(a.n).dy===d);
 const tempoMP=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const estadoMP=store.get('mpm.audio.1',null)||{fav:[],history:[],pos:{},done:[],speed:1,auto:false};
-if(estadoMP.fav.includes(-1)||estadoMP.history.includes(-1)||estadoMP.done.includes(-1)||'-1' in estadoMP.pos){
- for(const k of ['fav','history','done'])estadoMP[k]=estadoMP[k].filter(n=>n!==-1);
- delete estadoMP.pos[-1];store.set('mpm.audio.1',estadoMP)
-}
 let filtroMP='Todas',atualMP=null,fimMP=0,intervaloMP;
 const gravarMP=()=>store.set('mpm.audio.1',estadoMP);
 const barraMP=$('#somMP'),painelMP=$('#playerMP');
@@ -526,7 +523,7 @@ function usarMP(el,a){
   geracaoMP++;recuperadoMP=false
  }
  atualMP=a;avisoMP.hidden=true;
- $('#nomeMP').textContent=a.title;$('#nomeMP').href='#m-'+a.n;
+ $('#nomeMP').textContent=a.title;$('#nomeMP').href=a.n<0?'#santuario':'#m-'+a.n;
  $('#enviarMP').dataset.enviar=a.n;
  painelMP.hidden=false;ajustaMP()
 }
@@ -566,14 +563,14 @@ function rotuloMP(a){
 }
 function itemMP(a,leitura=false){
  const m=byKey(a.n),fav=estadoMP.fav.includes(a.n);
- return '<article class="faixaMP"><div class="dataMP">'+(leitura?'Meditação guiada':(esc(m.d)))+' · '+tempoMP(a.seconds)+(estadoMP.done.includes(a.n)?' · Ouvida ✓':'')+'</div><h3>'+esc(a.title)+'</h3><audio class="nativoMP" controls playsinline preload="none" aria-label="Ouvir '+esc(a.title)+'" data-faixa="'+a.n+'" src="'+esc(fonteMP(a))+'"></audio><div class="erroFaixa" role="status"></div><div class="acoesMP"><button type="button" data-ouvir="'+a.n+'">'+rotuloMP(a)+'</button><button data-enviar="'+a.n+'">Compartilhar áudio</button><button aria-pressed="'+fav+'" data-favorita="'+a.n+'">'+(fav?'♥ Favorita':'♡ Favoritar')+'</button></div><div class="linksMP"><a href="'+(leitura?'#audios':'#m-'+a.n)+'">'+(leitura?'Todas as meditações':'Ler mensagem')+'</a><a data-direto="'+a.n+'" href="'+(pacoteMP?'#':a.url)+'" target="_blank" rel="noopener">Abrir MP3</a><a data-direto="'+a.n+'" href="'+(pacoteMP?'#':a.url)+'" download="'+a.url+'">Baixar MP3 · '+(a.size/1e6).toFixed(1).replace('.',',')+' MB</a></div></article>'
+ return '<article class="faixaMP"><div class="dataMP">'+(leitura?'Meditação guiada':(a.n<0?esc(a.date)+' · Especial histórico':esc(m.d)))+' · '+tempoMP(a.seconds)+(estadoMP.done.includes(a.n)?' · Ouvida ✓':'')+'</div><h3>'+esc(a.title)+'</h3><audio class="nativoMP" controls playsinline preload="none" aria-label="Ouvir '+esc(a.title)+'" data-faixa="'+a.n+'" src="'+esc(fonteMP(a))+'"></audio><div class="erroFaixa" role="status"></div><div class="acoesMP"><button type="button" data-ouvir="'+a.n+'">'+rotuloMP(a)+'</button><button data-enviar="'+a.n+'">Compartilhar áudio</button><button aria-pressed="'+fav+'" data-favorita="'+a.n+'">'+(fav?'♥ Favorita':'♡ Favoritar')+'</button></div><div class="linksMP"><a href="'+(a.n<0?'#santuario':leitura?'#audios':'#m-'+a.n)+'">'+(a.n<0?'Conheça o Santuário':leitura?'Todas as meditações':'Ler mensagem')+'</a><a data-direto="'+a.n+'" href="'+(pacoteMP?'#':a.url)+'" target="_blank" rel="noopener">Abrir MP3</a><a data-direto="'+a.n+'" href="'+(pacoteMP?'#':a.url)+'" download="'+a.url+'">Baixar MP3 · '+(a.sizeAlt&&Math.abs(a.sizeAlt-a.size)>1000000?((Math.min(a.size,a.sizeAlt)/1e6).toFixed(1).replace('.',',')+'–'+(Math.max(a.size,a.sizeAlt)/1e6).toFixed(1).replace('.',',')):(a.size/1e6).toFixed(1).replace('.',','))+' MB</a></div></article>'
 }
 function bibliotecaMP(){
  const lista=filtroMP==='Histórico'?estadoMP.history.map(medPorId).filter(Boolean):meditacoes.filter(a=>filtroMP==='Todas'||estadoMP.fav.includes(a.n));
  let h='<section class="pad bibMP"><h1>Mensagens em áudio</h1><p>Toque no triângulo ▶ abaixo do título ou em “Ouvir meditação”. Toque em “Ler mensagem” para acompanhar o texto do acervo.</p><div class="acoesMP">'+['Todas','Favoritas','Histórico'].map(f=>'<button data-lista="'+f+'" aria-pressed="'+(f===filtroMP)+'">'+f+'</button>').join('')+'</div>';
  let last='';
  for(const a of lista){
-  const m=byKey(a.n),grupo=mesesBR[m.mo-1]+' de '+m.y;
+  const m=byKey(a.n),grupo=a.n<0?mesesBR[a.mo-1]+' de '+a.y:mesesBR[m.mo-1]+' de '+m.y;
   if(last!==grupo&&filtroMP!=='Histórico')h+='<h2>'+grupo[0].toUpperCase()+grupo.slice(1)+'</h2>';
   last=grupo;h+=itemMP(a)
  }
@@ -612,7 +609,7 @@ somMP.onerror=async()=>{
   try{
    const res=await fetch(fonteMP(a),{cache:'reload'});
    if(!res.ok)throw Error();
-   const blob=await res.blob();if(blob.size!==a.size)throw Error();
+   const blob=await res.blob();if(!tamanhoMP(a,blob.size))throw Error();
    if(seq!==geracaoMP||a!==atualMP)return;
    const url=URL.createObjectURL(blob.slice(0,blob.size,'audio/mpeg'));
    if(blobsMP.has(a.n))URL.revokeObjectURL(blobsMP.get(a.n));
@@ -633,7 +630,7 @@ function tocarMP(a){
    if(pos>0&&pos<somMP.duration-1)somMP.currentTime=pos;
    somMP.playbackRate=estadoMP.speed
   };
-  somMP.load();$('#nomeMP').textContent=a.title;$('#nomeMP').href='#m-'+a.n;
+  somMP.load();$('#nomeMP').textContent=a.title;$('#nomeMP').href=a.n<0?'#santuario':'#m-'+a.n;
   $('#enviarMP').dataset.enviar=a.n
  }
  painelMP.hidden=false;ajustaMP();somMP.playbackRate=estadoMP.speed;
@@ -692,7 +689,7 @@ function compartilharMP(a){
  fetch(url,{signal:controller.signal}).then(async res=>{
   if(!res.ok)throw Error();
   const blob=await res.blob();
-  if(blob.size!==a.size)throw Error();
+  if(!tamanhoMP(a,blob.size))throw Error();
   const file=new File([blob],a.url.split('/').pop(),{type:'audio/mpeg'});
   if(controller.signal.aborted)return;
   if(!navigator.canShare({files:[file]}))throw Error();
