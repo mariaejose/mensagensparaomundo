@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-180.png"><meta name="description" content="Acervo de mensagens com transcrições em português, notas bíblicas, históricas e devocionais"><title>Mensagens para o Mundo — edição de 31/12/2026 (PWA v171)</title><style>
+<link rel="apple-touch-icon" href="./icon-180.png"><meta name="description" content="Acervo de mensagens com transcrições em português, notas bíblicas, históricas e devocionais"><title>Mensagens para o Mundo — edição de 31/12/2026 (PWA v172)</title><style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --cream:#fbefd3;--cream2:#f5dfae;--paper:#fffaee;--red:#9e1830;--red2:#6f0f21;--gold:#d49a10;--gold2:#8a5a05;--ink:#3b2414;--soft:#7a5a3a;--pink:#f6d6cf;--ivory:#fffdf5;--line:#e0bf7c;--olive:#6a5410;--fs:19px}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
@@ -338,7 +338,7 @@ main{
 .dobra-corpo{padding:12px 14px 16px}
 .dobra-corpo button,.dobra-corpo input,.dobra-corpo a.card{box-sizing:border-box;max-width:100%}
 .nums .num:last-child:nth-child(odd){grid-column:1/-1}
-.abrirCal,#calMP #cHoje{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--red2);color:white;border:0;border-radius:12px;min-height:46px;margin:12px 0;font:bold 17px system-ui;cursor:pointer}
+.abrirCal,#abrirMP,#calMP #cHoje{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--red2);color:white;border:0;border-radius:12px;min-height:46px;margin:12px 0;font:bold 17px system-ui;cursor:pointer}
 #calMP{width:min(420px,96vw);padding:clamp(10px,4vw,20px);border:1px solid var(--line);border-radius:20px;background:var(--paper);color:var(--ink);max-height:92dvh;overscroll-behavior:contain}
 #calMP::backdrop{background:#30130dcc}
 #calMP .ct{display:flex;align-items:center;justify-content:space-between;color:var(--red2);font: bold 20px Georgia;margin-bottom:8px}
@@ -734,7 +734,7 @@ function porDia(d,m){
  return '<section class="porDia"><a href="#inicio">‹ Início</a>'+botaoCal(d,m)+'<h2>'+d+' de '+mesesBR[m-1]+'</h2><p>'+(!lista.length?'Não há mensagens para esta data. Escolha outro dia no calendário.':lista.length===1?'1 mensagem':lista.length+' mensagens em ordem cronológica')+'</p>'+lista.map(x=>card(x)).join('')+'</section>'
 }
 document.addEventListener('click',ev=>{
- const b=ev.target.closest('.abrirCal');if(!b)return;
+ const b=ev.target.closest('button[data-cal].abrirCal');if(!b)return;
  const hoje=dataBR(),sel=+b.dataset.dia||hoje.d,mes=+b.dataset.cal||hoje.m;
  let m=mes,y=hoje.y;
  if(m===2&&sel===29)while(new Date(y,2,0).getDate()<29)y++;
@@ -782,7 +782,7 @@ function home(){
  const vo=counts(m=>m.v);
  let h='<section class="hero"><h1>Mensagens para o Mundo</h1><p>Aparições de Nossa Senhora em São José dos Pinhais — mensagens também recebidas em outras cidades</p><div class="roses"><div>'+RB+'<b>Rosa branca</b>oração</div><div>'+RR+'<b>Rosa vermelha</b>sacrifício</div><div>'+RY+'<b>Rosa amarela</b>penitência</div></div></section>';
  h+=setor('b','Buscar por palavra','<div class="busca"><input id="hq" type="search" placeholder="Ex.: terço, paz, Brasil" aria-label="Buscar por palavra"><button id="hgo">Buscar</button></div>',RY,true);
- h+=botaoCal()+'<a class="abrirCal" id="abrirMP" href="#audios">'+foneMP+' Mensagens em áudio</a>';
+ h+=botaoCal()+'<a id="abrirMP" href="#audios">'+foneMP+' Mensagens em áudio</a>';
  h+='<div class="faixa"></div><div class="dobras">';
  h+=setor('a','Continuar',cm?'<p class="sub">A última mensagem que você abriu neste celular.</p>'+card(cm):'<p>Ainda não há mensagem aberta neste celular. Quando você abrir uma, ela aparece aqui.</p>',RY);
  h+=setor('d','Últimas mensagens',card(last[0],true)+last.slice(1,5).map(m=>card(m)).join(''),RB);
