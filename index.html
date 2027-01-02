@@ -4,7 +4,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-180.png"><meta name="description" content="Acervo de mensagens com transcrições em português, notas bíblicas, históricas e devocionais"><title>Mensagens para o Mundo — edição de 01/01/2027 (PWA v178)</title><style>
+<link rel="apple-touch-icon" href="./icon-180.png"><meta name="description" content="Acervo de mensagens com transcrições em português, notas bíblicas, históricas e devocionais"><title>Mensagens para o Mundo — edição de 01/01/2027 (PWA v179)</title><style>
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 --cream:#fbefd3;--cream2:#f5dfae;--paper:#fffaee;--red:#9e1830;--red2:#6f0f21;--gold:#d49a10;--gold2:#8a5a05;--ink:#3b2414;--soft:#7a5a3a;--pink:#f6d6cf;--ivory:#fffdf5;--line:#e0bf7c;--olive:#6a5410;--fs:19px}
 html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
@@ -487,7 +487,7 @@ function card(m,big){return '<a class="card'+(big?' big':'')+'" href="#m-'+keyOf
 const SETOR_ABERTO=(()=>{try{return JSON.parse(sessionStorage.getItem('setores')||'{}')}catch(e){return {}}})();
 const setor=(cls,t,body,icon,fixo)=>fixo?'<div class="faixa"></div><section class="setor '+cls+'"><h2>'+(icon||'')+esc(t)+'</h2>'+body+'</section>':'<section class="setor dobra '+cls+'"><details data-k="'+esc(t)+'"'+(SETOR_ABERTO[t]?' open':'')+'><summary><h2>'+(icon||'')+esc(t)+'</h2></summary><div class="dobra-corpo">'+body+'</div></details></section>';
 document.addEventListener('toggle',e=>{const d=e.target;if(!d.matches||!d.matches('details[data-k]'))return;SETOR_ABERTO[d.dataset.k]=d.open;try{sessionStorage.setItem('setores',JSON.stringify(SETOR_ABERTO))}catch(x){}},true);
-const meditacoes=[{"n": 1971, "url": "2026-12-27.mp3", "title": "O amor não termina com a morte", "seconds": 553, "size": 6637174, "sizeAlt": 6637131}, {"n": 1968, "url": "2026-12-13.mp3", "title": "A oração no cotidiano pelas mãos de Maria", "seconds": 306, "size": 3667118, "sizeAlt": 7400877}, {"n": 1969, "url": "2026-12-12.mp3", "title": "Guadalupe e a proteção materna de Maria", "seconds": 328, "size": 3933566, "sizeAlt": 3933457}, {"n": 1967, "url": "2026-12-08.mp3", "title": "A Hora da Graça e a conversão do coração", "seconds": 554, "size": 6645050, "sizeAlt": 6644968}, {"n": 1896, "url": "2026-11-27.mp3", "title": "A Medalha Milagrosa e o caminho até Jesus", "seconds": 601, "size": 7214338, "sizeAlt": 7214228}, {"n": 1851, "url": "2026-11-13.mp3", "title": "Rosa Mística: oração pelos sacerdotes e pelas vocações", "seconds": 606, "size": 7273582, "sizeAlt": 7273474}, {"n": 1846, "url": "2026-10-13.mp3", "title": "Perseverança na oração: paz, vocações e famílias", "seconds": 609, "size": 7313598}, {"n": 204, "url": "2006-10-05.mp3", "title": "Amor e vida interior no Coração de Jesus", "seconds": 1026, "size": 12314375}, {"n": 1, "url": "1988-02-12.mp3", "title": "A profecia de Taquari", "seconds": 634, "size": 7604184}, {"n": -1, "url": "especial-santuario.mp3", "title": "Entre o quarto e o santuário", "seconds": 660, "size": 7918280, "date": "11 de fevereiro de 1988", "mo": 2, "y": 1988}];
+const meditacoes=[{"n": 1971, "url": "2026-12-27.mp3", "title": "O amor não termina com a morte", "seconds": 553, "size": 6637174, "sizeAlt": 6637131}, {"n": 1968, "url": "2026-12-13.mp3", "title": "A oração no cotidiano pelas mãos de Maria", "seconds": 306, "size": 3667118, "sizeAlt": 7400877}, {"n": 1969, "url": "2026-12-12.mp3", "title": "Guadalupe e a proteção materna de Maria", "seconds": 328, "size": 3933566, "sizeAlt": 3933457}, {"n": 1967, "url": "2026-12-08.mp3", "title": "A Hora da Graça e a conversão do coração", "seconds": 554, "size": 6645050, "sizeAlt": 6644968}, {"n": 1896, "url": "2026-11-27.mp3", "title": "A Medalha Milagrosa e o caminho até Jesus", "seconds": 601, "size": 7214338, "sizeAlt": 7214228}, {"n": 1851, "url": "2026-11-13.mp3", "title": "Rosa Mística: oração pelos sacerdotes e pelas vocações", "seconds": 606, "size": 7273582, "sizeAlt": 7273474}, {"n": 1846, "url": "2026-10-13.mp3", "title": "Perseverança na oração: paz, vocações e famílias", "seconds": 609, "size": 7313598}, {"n": 204, "url": "2006-10-05.mp3", "title": "Amor e vida interior no Coração de Jesus", "seconds": 1026, "size": 12314375}];
 const tamanhoMP=(a,bytes)=>bytes===a.size||bytes===a.sizeAlt;
 const pacoteMP=null;
 const blobsMP=new Map();
@@ -506,6 +506,11 @@ const medPorId=n=>meditacoes.find(a=>a.n===+n);
 const medDia=(m,d)=>meditacoes.some(a=>a.n>0&&byKey(a.n).mo===m&&byKey(a.n).dy===d);
 const tempoMP=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const estadoMP=store.get('mpm.audio.1',null)||{fav:[],history:[],pos:{},done:[],speed:1,auto:false};
+if(['fav','history','done'].some(k=>estadoMP[k].some(n=>n===1||n===-1))||'1' in estadoMP.pos||'-1' in estadoMP.pos){
+ for(const k of ['fav','history','done'])estadoMP[k]=estadoMP[k].filter(n=>n!==1&&n!==-1);
+ delete estadoMP.pos[1];delete estadoMP.pos[-1];
+ store.set('mpm.audio.1',estadoMP)
+}
 let filtroMP='Todas',atualMP=null,fimMP=0,intervaloMP;
 const gravarMP=()=>store.set('mpm.audio.1',estadoMP);
 const barraMP=$('#somMP'),painelMP=$('#playerMP');
